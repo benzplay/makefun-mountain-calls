@@ -46,6 +46,7 @@ export function shotState(name, seed) {
     const summit = state.world.byNumber(9);
     if (summit.objective) summit.objective.taken = true;
     completeQuest(state); // transforms every region, spawns night foes
+    state.banner = ''; // a few turns later: banner gone, changed pass on show
     say(state, 'Ember Cave again — but avalanched, ember beds spread, things hunting in the dark.');
   } else if (name === 'end') {
     state.region = 1; state.px = 4; state.py = 13; state.turn = 164;

@@ -63,9 +63,9 @@ export function draw(ctx, state) {
   drawSidebar(ctx, state, region);
 
   // Footer: controls + credits, always on screen.
-  text(ctx, 'Move Arrows/WASD · Shift+A attack · Shift+S shove into terrain · F feed ration · Shift+D brace/dodge · U use · E eat · . wait · ? help · R retry · N new seed',
+  text(ctx, 'Arrows/WASD move · Shift+A attack · Shift+S shove · F feed · Shift+D brace · U use · E eat · . wait · ? help · R retry · N new seed',
     18, VIEW_H - 34, 15, '#8b93a7');
-  text(ctx, 'Original ASCII art drawn in code for this game — no external art assets. Gear glyphs and foe tells are the art, and they support play.',
+  text(ctx, 'Original ASCII art drawn in code — no external art assets. Gear glyphs and foe tells support play.',
     18, VIEW_H - 16, 13, '#5d6478');
 
   if (state.banner && state.phase === 'return') {
@@ -121,52 +121,52 @@ function drawMap(ctx, state, region) {
 function drawSidebar(ctx, state, region) {
   const x = 852, w = 410;
   let y = 72;
-  panel(ctx, x, y, w, 118, 'QUEST & TRUE CLUE');
+  panel(ctx, x, y, w, 142, 'QUEST & TRUE CLUE');
   const q = state.world.quest;
   let cy = wrap(ctx, `${q.verb} ${q.thing} — Summit Shrine, region 9.${state.phase === 'return' ? ' DONE. Get home to region 1 exit (>).' : ''}`,
-    x + 12, y + 32, w - 24, 16, '#e8ecf7', 21, 3);
+    x + 12, y + 32, w - 24, 15, '#e8ecf7', 19, 2);
   wrap(ctx, state.clueRead ? state.world.clue : 'Clue: read the cairn (!) in region 1 — it never lies.',
-    x + 12, cy + 2, w - 24, 14, '#ffe27a', 19, 3);
-  y += 126;
+    x + 12, cy + 2, w - 24, 13, '#ffe27a', 17, 4);
+  y += 150;
 
-  panel(ctx, x, y, w, 92, 'ADVENTURER @');
+  panel(ctx, x, y, w, 84, 'ADVENTURER @');
   const hpBar = '█'.repeat(Math.max(0, Math.round(state.hp / 2))) + '░'.repeat(10 - Math.max(0, Math.round(state.hp / 2)));
   text(ctx, `HP ${state.hp}/${state.maxHp} ${hpBar}`, x + 12, y + 32, 17, state.hp <= 6 ? '#ff6b81' : '#7dff8a', true);
   text(ctx, `Stamina ${state.stamina}/${state.maxStamina}   Rations ${state.rations}   Kills ${state.kills} Fed ${state.fed}`,
     x + 12, y + 56, 16, '#e8ecf7');
-  y += 100;
+  y += 92;
 
-  panel(ctx, x, y, w, 118, `GEAR (${state.gear.length}/4) — gear gates the danger`);
+  panel(ctx, x, y, w, 112, `GEAR (${state.gear.length}/4) — gear gates the danger`);
   if (!state.gear.length) text(ctx, '(empty pack — find gear before the hazards)', x + 12, y + 34, 15, '#8b93a7');
   state.gear.forEach((id, i) => {
     text(ctx, `${i + 1}. ${GEAR[id].glyph} ${GEAR[id].name} — opens ${GEAR[id].opens}`,
       x + 12, y + 32 + i * 21, 16, '#ffe27a');
   });
-  y += 126;
+  y += 120;
 
   // Encounter box: the tactical choice, spelled out against the foe's intent.
   const foe = nearestFoe(state, 6);
-  panel(ctx, x, y, w, 128, foe ? `ENCOUNTER: ${foe.glyph} ${foe.name} HP ${foe.hp}/${foe.maxHp}` : 'ENCOUNTER');
+  panel(ctx, x, y, w, 122, foe ? `ENCOUNTER: ${foe.glyph} ${foe.name} HP ${foe.hp}/${foe.maxHp}` : 'ENCOUNTER');
   if (foe) {
     text(ctx, `Intent: ${foe.intent}`, x + 12, y + 32, 15, foe.intent.startsWith('WILL') ? '#ff6b81' : '#aab3cc', true);
     const lines = [
-      '[Shift+A] Attack — trade blows, foe intent lands',
-      '[Shift+S] Shove — into river/ember/chasm/rock: big',
-      '    damage + stun, if you positioned for it',
+      '[Shift+A] Attack — trade blows',
+      '[Shift+S] Shove into river/ember/chasm/rock',
+      '    big damage + stun if positioned',
       FOE_TYPES[foe.kind].feedable
         ? '[F] Feed a ration — foe leaves, no wound'
         : '[F] Feed — this foe does not eat. Use terrain',
-      '[Shift+D] Brace/dodge — halve (shield: negate) + stamina',
+      '[Shift+D] Brace — halve hit (shield negates)',
     ];
     lines.forEach((l, i) => text(ctx, l, x + 12, y + 54 + i * 15, 13.5, '#e8ecf7'));
   } else {
     wrap(ctx, 'No foe near. Ordinary encounters here are choices: fight, shove into terrain, feed, or brace — against a telegraphed intent.',
       x + 12, y + 34, w - 24, 15, '#aab3cc', 20, 4);
   }
-  y += 136;
+  y += 130;
 
   // Minimap: nine connected regions.
-  panel(ctx, x, y, 150, 104, 'PASS 3×3');
+  panel(ctx, x, y, 150, 100, 'PASS 3×3');
   state.world.regions.forEach((r, idx) => {
     const gx = idx % 3, gy = (idx / 3) | 0;
     const mx = x + 18 + gx * 42, my = y + 34 + gy * 22;
@@ -175,7 +175,7 @@ function drawSidebar(ctx, state, region) {
     ctx.fillRect(mx, my, 36, 18);
     text(ctx, String(r.number), mx + 18, my + 1, 14, here ? '#0d1017' : '#aab3cc', true, 'center');
   });
-  panel(ctx, x + 158, y, w - 158, 104, 'LOG');
+  panel(ctx, x + 158, y, w - 158, 100, 'LOG');
   const lines = state.log.slice(-4);
   lines.forEach((l, i) => wrap(ctx, l, x + 170, y + 30 + i * 18, w - 182, 12.5, '#c6cde0', 15, 1));
 }

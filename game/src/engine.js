@@ -58,7 +58,7 @@ export function refreshIntents(state) {
     else if (type.pattern === 'lunge' && aligned && d <= 3 && (state.turn + foe.phase) % 3 === 0)
       foe.intent = 'WILL LUNGE — step aside or brace!';
     else if (type.pattern === 'charge' && aligned && d <= 5)
-      foe.intent = 'WILL CHARGE — bait it into rock, or brace!';
+      foe.intent = 'WILL CHARGE — bait into rock or brace!';
     else if (type.pattern === 'steal' && d <= 2) foe.intent = 'WILL STEAL a ration';
     else if (type.pattern === 'web' && d <= 3) foe.intent = 'WILL WEB your tile';
     else if (d === 1) foe.intent = `WILL BITE for ${foe.dmg}`;
@@ -399,6 +399,7 @@ export function endTurn(state) {
   if (state.phase === 'won' || state.phase === 'dead') { refreshIntents(state); return; }
   foeTurn(state);
   state.braced = false;
+  if (state.banner) state.banner = ''; // banner shows for one turn, then the map is clear
   state.turn++;
   if (state.turn % 3 === 0) state.stamina = Math.min(state.maxStamina, state.stamina + 1);
   refreshIntents(state);
