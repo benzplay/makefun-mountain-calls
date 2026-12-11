@@ -22,7 +22,7 @@ export function shotState(name, seed) {
   } else if (name === 'encounter') {
     // The ordinary encounter at its best: a wolf about to lunge, river behind
     // it, and four real choices in the panel.
-    state.region = 4; state.px = 14; state.py = 8; state.turn = 26;
+    state.region = 4; state.px = 15; state.py = 8; state.turn = 26;
     state.clueRead = true; state.rations = 2; state.hp = 18;
     giveGear(state, ['plank', 'shield']);
     for (const n of [1, 2, 4]) state.world.byNumber(n).visited = true;
